@@ -1,6 +1,6 @@
 # DevSecOps Project Progress
 
-Last updated: 2026-11-25
+Last updated: 2026-12-03
 
 ## Repository
 
@@ -16,7 +16,7 @@ Last updated: 2026-11-25
 
 - Ubuntu WSL distribution installed.
 - Git, curl, wget, unzip, Python 3, pip and venv installed.
-- Docker Desktop 29.9.3 available.
+- Docker Desktop 4.101.0 with Docker Engine 29.10.1 available.
 - Docker access from WSL and Windows verified.
 - Kind, kubectl and Helm installed locally.
 - GitHub CLI authenticated for `Andersss819`.
@@ -69,31 +69,18 @@ GitHub Actions run #8:
 ## Kubernetes Status
 
 - Kind cluster name: `devsecops`
-- New control-plane created and ready.
+- Kind v1.37.0 control-plane created and ready.
 - Kyverno 3.10.0 / v1.20.0 installed with Helm.
-- Kyverno policies `prohibit-latest-image-tag` and
-  `require-run-as-non-root` were applied successfully.
-- The signed-image policy file is ready at `k8s/kyverno-signed-images.yaml`.
-- Kubernetes admission demonstration could not be completed because the
-  Kind API started returning `TLS handshake timeout` and `context deadline`
-  exceeded errors after Helm and Docker operations.
+- All three policies were migrated from the removed legacy API to
+  `policies.kyverno.io/v1` and are ready:
+  - `prohibit-latest-image-tag` (`ValidatingPolicy`);
+  - `require-run-as-non-root` (`ValidatingPolicy`);
+  - `require-signed-juice-shop-images` (`ImageValidatingPolicy`).
+- Admission tests passed: the signed Juice Shop image was accepted, while
+  `:latest`, missing `runAsNonRoot`, and an unsigned BusyBox image were denied.
+- Test output is saved in `reports/kyverno-admission-demo.txt`.
 
 ## Remaining Work
 
-1. Restart Windows completely.
-2. Start Docker Desktop.
-3. Verify:
-   ```powershell
-   docker info
-   kind get clusters
-   kubectl get nodes
-   kubectl get pods -n kyverno
-   ```
-4. Reapply the Kyverno policies.
-5. Create one compliant Pod.
-6. Demonstrate refusal of:
-   - an image using `:latest`;
-   - a Pod without `runAsNonRoot`;
-   - an unsigned image;
-7. Save and export the successful and refused `kubectl` output.
-8. Pass to week 4: OWASP ZAP baseline, at least five corrections and before/after reports.
+1. Pass to week 4: run an OWASP ZAP baseline, make at least five corrections,
+   and save before/after reports.

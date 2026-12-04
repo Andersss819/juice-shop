@@ -1,20 +1,29 @@
-apiVersion: kyverno.io/v1
-kind: ClusterPolicy
+apiVersion: policies.kyverno.io/v1
+kind: ValidatingPolicy
 metadata:
   name: prohibit-latest-image-tag
 spec:
-  validationFailureAction: Enforce
-  background: true
-  rules:
-    - name: reject-latest-tag
-      match:
-        any:
-          - resources:
-              kinds:
-                - Pod
-      validate:
-        message: "Container images must be referenced by tag or digest, never by :latest."
-        pattern:
-          spec:
-            containers:
-              - image: "!*:latest"
+  evaluation:
+    admission:
+      enabled: true
+    background:
+      enabled: true
+  validationActions:
+    - Deny
+  matchConstraints:
+    resourceRules:
+      - apiGroups:
+          - ""
+        apiVersions:
+          - v1
+        operations:
+          - CREATE
+          - UPDATE
+        resources:
+          - pods
+  validations:
+    - message: "Container images must be referenced by tag or digest, never by :latest."
+      expression: >-
+        object.spec.containers.all(container, !container.image.matches('.*:latest(@.*)?$')) &&
+        (!has(object.spec.initContainers) || object.spec.initContainers.all(container, !container.image.matches('.*:latest(@.*)?$'))) &&
+        (!has(object.spec.ephemeralContainers) || object.spec.ephemeralContainers.all(container, !container.image.matches('.*:latest(@.*)?$')))

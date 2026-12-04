@@ -1,0 +1,29 @@
+Kyverno admission demo
+Date: 2026-12-03
+Cluster: kind-devsecops (Kubernetes v1.37.0)
+Kyverno: v1.20.0
+Policies: policies.kyverno.io/v1
+
+All checks used server-side dry runs:
+kubectl create --dry-run=server --request-timeout=90s -f <pod-manifest.json>
+
+No test Pods were persisted in the cluster.
+
+Accepted: signed Juice Shop image with runAsNonRoot=true
+Image: ghcr.io/andersss819/juice-shop:13913a39f56a6968159ee3277a32af5946e80c82
+Output:
+pod/kyverno-signed-juice-shop-demo created (server dry run)
+
+Denied: signed Juice Shop image referenced with :latest
+Output:
+Policy prohibit-latest-image-tag failed: Container images must be referenced by tag or digest, never by :latest.
+
+Denied: signed Juice Shop image without runAsNonRoot
+Output:
+Policy require-run-as-non-root failed: Pods must set runAsNonRoot: true on every container.
+
+Denied: unsigned Docker Hub BusyBox image
+Image: docker.io/busybox:1.36
+Output:
+Policy require-signed-juice-shop-images failed: Juice Shop images must have a valid keyless Cosign signature.
+Verification details: image "docker.io/busybox:1.36@sha256:73aaf090f3d85aa34ee199857f03fa3a95c8ede2ffd4cc2cdb5b94e566b11662", attestor "juice_shop": failed to verify cosign signatures: no signatures found.
