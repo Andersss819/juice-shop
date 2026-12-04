@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="400" viewBox="0 0 1200 400">
+  <rect width="1200" height="400" rx="24" fill="#F7F9FC"/>
+  <text x="40" y="54" fill="#19324D" font-family="Arial, sans-serif" font-size="26" font-weight="700">KYVERNO DÉCIDE AVANT LA CRÉATION DU POD</text>
+  <g font-family="Arial, sans-serif">
+    <rect x="36" y="104" width="270" height="238" rx="18" fill="#FFFFFF" stroke="#C9D6E4" stroke-width="2"/>
+    <text x="64" y="148" fill="#19324D" font-size="21" font-weight="700">1. Demande Pod</text>
+    <text x="64" y="190" fill="#4B6076" font-size="17">Image Juice Shop</text>
+    <text x="64" y="220" fill="#4B6076" font-size="17">Contexte de sécurité</text>
+    <text x="64" y="250" fill="#4B6076" font-size="17">Tag ou digest</text>
+    <text x="64" y="300" fill="#73869A" font-size="15">Dry-run serveur</text>
+
+    <rect x="382" y="104" width="410" height="238" rx="18" fill="#FFFFFF" stroke="#C9D6E4" stroke-width="2"/>
+    <text x="410" y="148" fill="#19324D" font-size="21" font-weight="700">2. Politiques évaluées</text>
+    <circle cx="426" cy="190" r="8" fill="#E46C24"/><text x="448" y="196" fill="#4B6076" font-size="17">Pas de tag :latest</text>
+    <circle cx="426" cy="230" r="8" fill="#E46C24"/><text x="448" y="236" fill="#4B6076" font-size="17">runAsNonRoot: true</text>
+    <circle cx="426" cy="270" r="8" fill="#E46C24"/><text x="448" y="276" fill="#4B6076" font-size="17">Signature Cosign keyless</text>
+    <text x="410" y="316" fill="#73869A" font-size="15">ValidatingPolicy + ImageValidatingPolicy</text>
+
+    <rect x="868" y="104" width="296" height="104" rx="18" fill="#EAF6EF" stroke="#9CCFB0" stroke-width="2"/>
+    <circle cx="906" cy="156" r="20" fill="#2F8F5B"/><path d="M897 156l7 7 13-16" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="944" y="151" fill="#236B45" font-size="20" font-weight="700">ACCEPTÉ</text>
+    <text x="944" y="178" fill="#365C4A" font-size="15">Image signée + Pod conforme</text>
+
+    <rect x="868" y="238" width="296" height="104" rx="18" fill="#FCEFED" stroke="#E2B1AA" stroke-width="2"/>
+    <circle cx="906" cy="290" r="20" fill="#C64F43"/><path d="M899 283l14 14m0-14-14 14" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+    <text x="944" y="285" fill="#A33E35" font-size="20" font-weight="700">REFUSÉ</text>
+    <text x="944" y="312" fill="#734942" font-size="15">latest, non-root absent, non signée</text>
+  </g>
+  <g fill="none" stroke="#7C8FA3" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M314 220h54m-10-10 10 10-10 10"/>
+    <path d="M800 180h54m-10-10 10 10-10 10"/>
+    <path d="M800 286h54m-10-10 10 10-10 10"/>
+  </g>
+</svg>
