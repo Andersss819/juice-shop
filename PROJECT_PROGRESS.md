@@ -5,7 +5,8 @@ Last updated: 2026-12-03
 ## Repository
 
 - Fork: `Andersss819/juice-shop`
-- Working branch: `devsecops/baseline`
+- Baseline branch: `devsecops/baseline`
+- Active working branch: `agents/corrige-l-errreur`
 - Final validated pipeline commit: `301ef87bf`
 - GitHub Actions run: https://github.com/Andersss819/juice-shop/actions/runs/45689792129
 - The `devsecops/baseline` branch is pushed to origin.
@@ -79,6 +80,9 @@ GitHub Actions run #8:
 - Admission tests passed: the signed Juice Shop image was accepted, while
   `:latest`, missing `runAsNonRoot`, and an unsigned BusyBox image were denied.
 - Test output is saved in `reports/kyverno-admission-demo.txt`.
+- French presentation materials are available in
+  `reports/Rapport_DevSecOps_Juice_Shop.docx` and
+  `reports/Presentation_DevSecOps_Juice_Shop.pptx`.
 
 ## Remaining Work
 
